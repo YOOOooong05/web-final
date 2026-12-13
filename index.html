@@ -1,268 +1,37 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>기말 프로젝트 기획서 - 스파이더맨 영화 보드</title>
-  <style>
-    :root {
-      --bg: #f4f6f9;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --line: #cbd5e1;
-      --primary: #1d4ed8;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.45;
-      font-size: 13px;
-    }
-
-    .wrap {
-      max-width: 1380px;
-      margin: 0 auto;
-      padding: 16px 24px 28px;
-    }
-
-    header {
-      border-bottom: 2px solid var(--primary);
-      padding-bottom: 10px;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: baseline;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    header h1 {
-      margin: 0;
-      font-size: 22px;
-      color: var(--primary);
-    }
-
-    header .sub {
-      margin: 0;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    header .sub a {
-      color: var(--primary);
-      text-decoration: none;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    @media (max-width: 900px) {
-      .grid-2 {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    section.box {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 12px 16px;
-      margin-bottom: 12px;
-    }
-
-    .grid-2 section.box {
-      margin-bottom: 0;
-    }
-
-    section.box h2 {
-      margin: 0 0 8px;
-      font-size: 15px;
-    }
-
-    p {
-      margin: 0 0 6px;
-    }
-
-    ul {
-      margin: 0;
-      padding-left: 18px;
-    }
-
-    li {
-      margin-bottom: 4px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-      margin-top: 6px;
-    }
-
-    th, td {
-      border: 1px solid var(--line);
-      padding: 7px 10px;
-      text-align: left;
-      vertical-align: middle;
-    }
-
-    th {
-      background: #eff6ff;
-      font-weight: 700;
-    }
-
-    .preview-card {
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      padding: 10px;
-      background: #f8fafc;
-    }
-
-    .preview-card code {
-      display: block;
-      word-break: break-all;
-      font-size: 11px;
-      margin-bottom: 8px;
-      color: #1e293b;
-    }
-
-    .placeholder-box {
-      height: 110px;
-      border: 1px dashed #94a3b8;
-      border-radius: 6px;
-      background: #f1f5f9;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--muted);
-      font-size: 12px;
-      text-align: center;
-      padding: 8px;
-    }
-
-    .caption {
-      margin-top: 6px;
-      margin-bottom: 0;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .sketch-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>영화 보드</title>
+  <link rel="stylesheet" href="common.css">
+  <link rel="stylesheet" href="board.css">
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <h1>기말 프로젝트 기획서</h1>
-      <p class="sub">스파이더맨 영화 보드 / <a href="https://YOOOooong05.github.io/web-final/">https://YOOOooong05.github.io/web-final/</a></p>
-    </header>
+  <!-- 공용 헤더: common.js가 서비스 이름과 메뉴를 채웁니다(이름은 config.js) -->
+  <header id="site-header"></header>
 
-    <div class="grid-2">
-      <section class="box">
-        <h2>1. 프로젝트 작성자 및 사이트 정보</h2>
-        <ul>
-          <li><strong>작성자 :</strong> 용연승</li>
-          <li><strong>GitHub 아이디 :</strong> YOOOooong05</li>
-          <li><strong>웹사이트 이름 :</strong> 스파이더맨 영화 보드</li>
-        </ul>
-      </section>
+  <main>
+    <h1>지금 상영 중</h1>
 
-      <section class="box">
-        <h2>2. 사이트 제작 목적과 주요 구성</h2>
-        <p><strong>제작 목적 :</strong> 스파이더맨 영화를 좋아하거나 평소 다양한 영화를 즐겨 보는 대학생들이 작품 정보를 살펴보고 함께 감상할 영화를 결정할 수 있도록 하는 사이트</p>
-        <ul>
-          <li><strong>영화 메인 화면 :</strong> 스파이더맨 시리즈와 다른 추천 작품들을 포스터로 보여주며, 평점 확인과 제목 검색, 원하는 순서로 정렬하기, 관심 영화 찜하기 등의 기능을 구현한다.</li>
-          <li><strong>박스오피스 화면 :</strong> 날짜별 영화 흥행 순위를 확인할 수 있도록 상위 10개 작품을 선정하고 포스터와 개봉일, 누적 또는 일별 관객 정보를 표시한다.</li>
-          <li><strong>영화 정보 화면 :</strong> 관심 있는 작품을 클릭하면 해당 영화의 줄거리와 장르, 재생 시간, 원래 제목 등의 추가 정보를 확인할 수 있도록 한다.</li>
-        </ul>
-      </section>
-    </div>
+    <!-- TODO 필수 2: #3의 검색창 <input id="q" type="search">을 이 자리에(Enter를 치면 search/movie로 다시 불러옴) -->
+    <!-- TODO 필수 3: #3의 정렬 상자 <select id="sort">를 이 자리에(2가지 이상) -->
+    <!-- TODO 필수 5: 편수와 찜 개수 <p><span id="count"></span>, 찜 <span id="likeCount">0</span>편</p>, 찜 모두 지우기 버튼 <button type="button">(새로 만듦) -->
+    <!-- #3에서 옮겨 올 자리: 실습과제 #3 index.html의 도구 막대(<div class="toolbar">)를 여기에 옮기고, 끝낸 위의 할 일 주석은 지웁니다
+         #3의 보기 라디오(전체, 내 영화, 박스오피스)는 TMDB 영화가 모두 같은 종류라 빼도 됩니다(빼면 getView의 보기 줄도 지움) -->
 
-    <section class="box">
-      <h2>3. 추가 기능 페이지 : 영화 관련 서적 및 만화 검색</h2>
-      <p>영화와 관련된 원작 만화나 출판 도서 등을 찾아볼 수 있도록 검색 기능을 제공하고, 영화 감상 이후에도 관련 작품을 더 알아볼 수 있게 구성한다.</p>
-      <table>
-        <thead>
-          <tr>
-            <th>API 명칭</th>
-            <th>운영 기관</th>
-            <th>요청에 사용하는 주소</th>
-            <th>인증 키</th>
-            <th>발급 진행 상황</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
+    <!-- 상태 문구(로딩, 빈 결과, 오류)는 setState가 보드 바로 위에 만들어 넣습니다 -->
+    <section id="board" class="board"></section>
+  </main>
 
-    <div class="grid-2">
-      <section class="box">
-        <h2>4. API 요청 및 데이터 응답 확인</h2>
-        <div class="preview-card">
-          <code></code>
-          <div class="placeholder-box">call.png (API 실행 후 응답 화면을 넣는 공간)</div>
-          <p class="caption">call.png : 검색 API를 실행했을 때 요청한 도서와 관련된 정보가 결과 데이터에 제대로 포함되어 반환되는지 확인한 화면</p>
-        </div>
-      </section>
+  <!-- 공용 푸터: common.js가 TMDB 고지를 채웁니다. 이 페이지에 다른 자료를 쓰면 그 출처를 이 안에 한 줄 더 씁니다 -->
+  <footer id="site-footer"></footer>
 
-      <section class="box">
-        <h2>5. 웹페이지 예상 화면 설계</h2>
-        <div class="sketch-grid">
-          <div class="sketch-box">
-            <div class="placeholder-box">sketch-board.jpg<br>(영화 메인 화면 설계도)</div>
-            <p class="caption">메인 보드 : 화면 위쪽에는 영화 검색과 정렬 메뉴, 찜 목록 개수를 표시하고 중앙에는 여러 영화의 포스터를 일정한 크기의 카드로 배치한다.</p>
-          </div>
-          <div class="sketch-box">
-            <div class="placeholder-box">sketch-plusone.jpg<br>(추가 기능 페이지 설계도)</div>
-            <p class="caption">추가 페이지 : 영화 관련 도서나 코믹스를 검색할 수 있는 입력창을 배치하고 검색 결과를 여러 개의 콘텐츠 카드로 보여주는 방식으로 구성한다.</p>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <div class="grid-2">
-      <section class="box">
-        <h2>6. 사이트 활용 대상 및 향후 확장 아이디어</h2>
-        <ul>
-          <li><strong>주요 사용자 :</strong> 영화에 관심이 많고 평소 함께 영화를 보거나 작품에 대한 이야기를 나누는 목원대학교 학우들과 주변 친구들</li>
-          <li><strong>기대 효과 :</strong> 여러 사이트를 따로 방문하지 않아도 영화 정보와 현재 흥행 순위, 관련 원작 자료 등을 한곳에서 확인할 수 있어 편리하게 이용할 수 있다.</li>
-          <li><strong>추가로 개발하고 싶은 페이지 :</strong> 영화와 어울리는 음식이나 간단한 요리 방법을 추천해 주는 페이지, 또는 실제 영화가 촬영된 장소와 주변 관광지를 소개하는 페이지</li>
-        </ul>
-      </section>
-
-      <section class="box">
-        <h2>7. 개발 일정 및 예상되는 문제와 해결 방법</h2>
-        <ul>
-          <li><strong>주차별 계획 :</strong> 13주차에는 GitHub 저장소를 정리하고 TMDB와 KOBIS에서 제공하는 데이터를 연결한다. 14주차에는 영화 목록과 박스오피스, 상세 정보 및 추가 검색 페이지를 개발한다. 15주차에는 팀원들과 코드 검토 및 PR을 진행하고 사이트가 정상적으로 배포되는지 최종 확인한다.</li>
-          <li><strong>외부 API 사용에 어려움이 생기는 경우 :</strong> 추가 페이지에 사용할 API의 승인이나 키 발급이 늦어질 수 있으므로, 이때는 별도의 신청 없이 사용할 수 있는 무료 API를 찾아 대체한다. 예를 들어 Kakao 도서 검색 API나 식약처 레시피 API 등을 활용할 수 있다.</li>
-          <li><strong>개발 중 오류가 발생하는 경우 :</strong> API에서 데이터를 가져오는 과정이나 팀원 간 코드를 합치는 과정에서 문제가 생기면 모든 기능을 한꺼번에 수정하기보다, 영화 목록과 박스오피스 등 필수 기능부터 정상 작동하도록 만든 다음 나머지 기능을 차례대로 추가한다.</li>
-        </ul>
-      </section>
-    </div>
-  </div>
+  <!-- 순서: 설정 ⇒ 키(keys.js의 키가 비면 샘플 모드) ⇒ 샘플 ⇒ 공용 도구 ⇒ 이 페이지 -->
+  <script src="config.js"></script>
+  <script src="keys.js"></script>
+  <script src="sample.js"></script>
+  <script src="common.js"></script>
+  <script src="board.js"></script>
 </body>
 </html>
